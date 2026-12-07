@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #0B1211;
+    color: #F1F5F9;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Custom sleek dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B1211;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1E2E2B;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #10B981;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: linear-gradient(145deg, rgba(22, 34, 32, 0.92), rgba(19, 29, 28, 0.88));
+    backdrop-filter: blur(12px);
+    border: 1px solid #1E2E2B;
+  }
+  .glass-card-hover {
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+  }
+  .glass-card-hover:hover {
+    border-color: rgba(16, 185, 129, 0.45);
+    box-shadow: 0 0 24px -6px rgba(16, 185, 129, 0.2);
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Print / PDF Clean White Enterprise Report Styles */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-surface {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #0F172A !important;
+    box-shadow: none !important;
+  }
+
+  .print-text-dark {
+    color: #0F172A !important;
+  }
+
+  .print-text-muted {
+    color: #475569 !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
